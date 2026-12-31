@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My App</title>
+  <style>
+    body { font-family: system-ui; padding: 20px; }
+    button { font-size: 18px; padding: 12px 20px; }
+  </style>
+</head>
+<body>
+  <h1>My App</h1>
+  <button id="myButton">Tap me</button>
+  <p id="message"></p>
+
+  <script>
+    const button = document.getElementById("myButton");
+    const message = document.getElementById("message");
+
+    button.addEventListener("click", function () {
+      message.textContent = "It works!";
+    });
+  </script>
+</body>
+</html>
