@@ -5,14 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="apple-touch-icon" href="icon.png">
   <meta name="apple-mobile-web-app-title" content="Prissy">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playwrite+AU+VIC&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
   <title>Prissy</title>
   <style>
-    body { font-family: system-ui; padding: 20px; }
-    button { font-size: 18px; padding: 12px 20px; }
+    body { font-family: "Quicksand", sans-serif; padding: 20px; background-color: #f5ebdc; }
+    h1 { font-family: "Pacifico", cursive; font-weight: 300; }
+    button { font-family: "Playwrite AU VIC", cursive; font-size: 18px; line-height: 2; padding: 12px 20px; }
   </style>
 </head>
 <body>
-  <h1>My App</h1>
+  <h1 id="greeting">Prissy</h1>
   <button id="myButton">Prissy says hi</button>
   <p id="message"></p>
 
@@ -23,6 +27,18 @@
     button.addEventListener("click", function () {
       message.textContent = "Is this working now?";
     });
+
+    let userName = localStorage.getItem("userName");
+
+    if (!userName) {
+      userName = prompt("What's your name?");
+      if (userName) localStorage.setItem("userName", userName);
+    }
+
+    const greeting = document.getElementById("greeting");
+    if (userName) {
+      greeting.textContent = "Hello, " + userName +"!";
+    }
   </script>
 </body>
 </html>
