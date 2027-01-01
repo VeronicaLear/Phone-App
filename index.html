@@ -3,59 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- app name and icon -->
   <link rel="apple-touch-icon" href="icon.png">
   <meta name="apple-mobile-web-app-title" content="Prissy">
+
+  <!-- fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playwrite+AU+VIC&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
-  <title>Prissy</title>
-  <style>
-    body { font-family: "Quicksand", sans-serif; padding: 20px; background-color: #f0e9de; font-size: small; margin: 0; }
-    h1 { font-family: "Pacifico", cursive; font-weight: 300; font-size: medium; text-align: center; margin: 0; line-height: 40px;}
-    button { font-family: "Playwrite AU VIC", cursive; font-size: 18px; line-height: 2; padding: 12px 20px; 
-              border-radius: 999px; border: none; background-color: #e8dd; font-size: small; color: #000000}
 
-    nav {
-      position: fixed;
-      left: 50%; transform: translateX(-50%); width: max-content; bottom: 30px;
-      display: flex;
-      gap: 4px;
-      padding: 6px;
-      background: rgba(0, 0, 0, 0.05);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-radius: 999px;
-      box-shadow: 0 0 5px rgba(0,0,0,0.5);
-    }
-    nav button {
-      padding: 10px 18px;
-      border: none;
-      border-radius: 999px;
-      background: transparent;
-    }
-    nav button.active {
-      background: rgba(0, 0, 0, 0.1);
-    }
-      
-    #streak {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      font-size: small;
-      font-weight: 700;
-      line-height: 40px;
-    }
-  </style>
+  <title>Prissy</title>
+  <!-- styles -->
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <div id="streak">🔥 <span id="streakCount">0</span></div>
 
+  <!-- main tab -->
   <section id="today" class="tab">
     <h1 id="greeting">Prissy</h1>
     <p style = "text-align:center">Daily goals!</p>
-    <label><input type="checkbox" id="water"> Drink water</label>
+    <div id="taskList"></div>
+    <button id="editButton">✏️</button>
+    <div id="addArea" hidden>
+      <input type="text" id="newTask" placeholder="New task">
+      <button id="addButton">Add</button>
+    </div>
     
   </section>
+
+  <!-- habits tracker over long time tab -->
   <section id="habits" class="tab" hidden>
     <h1>Habits</h1>
   </section>
@@ -66,37 +45,6 @@
 
   </nav>
 
-  <script>
-    const button = document.getElementById("myButton");
-    const message = document.getElementById("message");
-
-    function showTab(name, clicked) {
-      for (const tab of document.querySelectorAll(".tab")) {
-        tab.hidden = tab.id !== name;
-      }
-      for (const b of document.querySelectorAll("nav button")) {
-        b.classList.toggle("active", b === clicked);
-      }
-    }
-
-    let userName = localStorage.getItem("userName");
-
-    if (!userName) {
-      userName = prompt("What's your name?");
-      if (userName) localStorage.setItem("userName", userName);
-    }
-
-    const greeting = document.getElementById("greeting");
-    if (userName) {
-      greeting.textContent = "Hello, " + userName +"!";
-    }
-
-    //daysAgo = 0 is today, 1 is yesterday
-    function dateKey(daysAgo) {
-      const d = new Date();
-      d.setDate(d.getDate() - daysAgo);
-      return d.toDateString();
-    }
-  </script>
+  <script src="script.js"> </script>
 </body>
 </html>
