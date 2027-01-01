@@ -2,6 +2,57 @@ body { font-family: "Quicksand", sans-serif; padding: 20px; background-color: #f
 h1 { font-family: "Pacifico", cursive; font-weight: 300; font-size: medium; text-align: center; margin: 0; line-height: 40px;}
 button { font-family: "Playwrite AU VIC", cursive; font-size: 18px; line-height: 2; padding: 12px 20px; 
           border-radius: 999px; border: none; background-color: #e8dd; font-size: small; color: #000000}
+
+#editButton {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    height: 40px;
+    padding: 12px;
+    line-height: 1px;
+    background: #ffffff;
+    opacity: 0.5;
+}
+/* each task row */
+#taskList div {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+/*the label becomes the button */
+#taskList label {
+    position: relative;
+    min-width: 200px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: #ee80d8;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* hide the checkbox but keep it usable */
+#taskList input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+}
+
+/* ticked state */
+#taskList label:has(input:checked) {
+    background: #d16bde;
+    color: white;
+}
+
+#taskList label:has(input:checked)::after {
+  content: " ✓";
+}
+
+/* outline when using a keyboard */
+#taskList label:has(input:focus-visible) {
+  outline: 2px solid #5c4a42;
+}
+
 nav {
   position: fixed;
   left: 50%; transform: translateX(-50%); width: max-content; bottom: 30px;
