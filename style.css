@@ -40,7 +40,7 @@ button { font-family: "Playwrite AU VIC", cursive; font-size: 18px; line-height:
 
 /* ticked state */
 #taskList label:has(input:checked) {
-    background: #d16bde;
+    background: #811c8f;
     color: white;
 }
 
