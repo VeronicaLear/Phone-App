@@ -20,12 +20,29 @@ if (userName) {
   greeting.textContent = "Hello, " + userName +"!";
 }
 
-//streak count
+//streak count returns how many days in a row tasks done
 //daysAgo = 0 is today, 1 is yesterday
 function dateKey(daysAgo) {
   const d = new Date();
   d.setDate(d.getDate() - daysAgo);
   return d.toDateString();
+}
+
+//streak
+function UpdateStreak() {
+    const streak = JSON.parse(localStorage.getItem("streak")) || { count: 0, last: ""};
+
+    
+    if (streak.last === dateKey(1)) {
+        streak.count++;
+        streak.last = dateKey(0);
+    } else {
+        streak.count = 1;
+        streak.last = dateKey(0);
+    }
+    localStorage.setItem("streak", JSON.stringify(streak));
+
+    document.getElementById("streakCount").textContent = streak.count;
 }
 
 let tasks = JSON.parse(localStorage.getItem("tasks")) || ["Drink water"];
@@ -36,12 +53,24 @@ const editButton = document.getElementById("editButton");
 const addArea = document.getElementById("addArea");
 
 function render() {
+    
+    UpdateStreak();
     taskList.textContent = ""; //clear the old list
+
+    //today's checks, stored under the date today
+    const checkKey = "checked" + dateKey(0);
+    const checked = JSON.parse(localStorage.getItem(checkKey)) || {};
+
     for (let i=0; i<tasks.length; i++) {
         const row = document.createElement("div");
         const label = document.createElement("label");
         const box = document.createElement("input");
         box.type = "checkbox";
+        box.checked = checked[tasks[i]] === true;
+        box.addEventListener("change", function() {
+            checked[tasks[i]] = box.checked;
+            localStorage.setItem(checkKey, JSON.stringify(checked));
+        });
         label.append(box, " " + tasks[i]);
         row.append(label);
 
@@ -79,4 +108,10 @@ addButton.addEventListener("click", function() {
     render();
 })
 
+document.addEventListener("visibilitychange", function() {
+    if (!document.hidden) render();
+});
+
 render();
+UpdateStreak();
+
