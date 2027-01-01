@@ -10,10 +10,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playwrite+AU+VIC&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
   <title>Prissy</title>
   <style>
-    body { font-family: "Quicksand", sans-serif; padding: 20px; background-color: #f0e9de; font-size: small; }
-    h1 { font-family: "Pacifico", cursive; font-weight: 300; font-size: medium; text-align: center; }
+    body { font-family: "Quicksand", sans-serif; padding: 20px; background-color: #f0e9de; font-size: small; margin: 0; }
+    h1 { font-family: "Pacifico", cursive; font-weight: 300; font-size: medium; text-align: center; margin: 0; line-height: 40px;}
     button { font-family: "Playwrite AU VIC", cursive; font-size: 18px; line-height: 2; padding: 12px 20px; 
-              border-radius: 999px; border: none; background-color: #e8dd; font-size: small; }
+              border-radius: 999px; border: none; background-color: #e8dd; font-size: small; color: #000000}
 
     nav {
       position: fixed;
@@ -39,10 +39,11 @@
       
     #streak {
       position: fixed;
-      top: 10px;
-      right: 10px;
+      top: 20px;
+      right: 20px;
       font-size: small;
       font-weight: 700;
+      line-height: 40px;
     }
   </style>
 </head>
@@ -52,7 +53,7 @@
   <section id="today" class="tab">
     <h1 id="greeting">Prissy</h1>
     <p style = "text-align:center">Daily goals!</p>
-    <button><label><input type="checkbox" id="water"> Drink water</label></button>
+    <label><input type="checkbox" id="water"> Drink water</label>
     
   </section>
   <section id="habits" class="tab" hidden>
