@@ -30,9 +30,10 @@ button { font-family: "Playwrite AU VIC", cursive; font-size: 18px; line-height:
     padding: 10px;
     margin-bottom: 10px;
     box-shadow: 2px 2px  rgba(0,0,0,0.2);
-    width: 70%;
+    width: 90%;
     margin: auto;
     align-items: center;
+    box-sizing: border-box;
 }
 
 #taskList div + div {
@@ -107,3 +108,61 @@ nav button.active {
   font-weight: 700;
   line-height: 40px;
 }
+
+#dailyGoals {
+    width: 90%;
+    margin: auto;
+    text-align: left;
+    padding-left: 32px;
+    padding-bottom: 20px;
+    box-sizing: border-box;
+}
+
+#newHabit {
+    display: flex;
+    text-align: center;
+    align-items: center;
+    min-height: 60vh;
+    justify-content: center;
+}
+
+dialog {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    max-height: 85vh;
+    margin: auto 0 0;
+    padding: 20px 20px 40px;
+    border: none;
+    border-radius: 20px 20px 0 0;
+    text-align: center;
+}
+
+dialog[open] { animation: slideUp 0.3s ease-out; }
+dialog::backdrop { background: rgba(0,0,0,0.4); }
+dialog input { font-size: 16px; padding: 8px; }
+
+.rule {display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
+.swatch { width: 36px; height: 36px; border-radius: 8px; }
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+#habitTitle { text-align: center; }
+#habitGrid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    max-width: 360px;
+    margin: 0 auto 20px;
+}
+#habitGrid button {
+    aspect-ratio: 1;
+    padding: 0;
+    border-radius: 8px;
+    background: #ddd;
+}
+#habitGrid button:disabled { opacity: 0.4; }
+#habitGrid button.today { outline: 3px solid #f6a5c8; }

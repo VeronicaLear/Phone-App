@@ -20,11 +20,11 @@
 
 <body>
   <div id="streak">🔥 <span id="streakCount">0</span></div>
-
+  
   <!-- main tab -->
   <section id="today" class="tab">
     <h1 id="greeting">Prissy</h1>
-    <p style = "text-align:center">Daily goals!</p>
+    <p id = "dailyGoals">Daily goals!</p>
     <div id="taskList"></div>
     <button id="editButton">✏️</button>
     <div id="addArea" hidden>
@@ -37,6 +37,27 @@
   <!-- habits tracker over long time tab -->
   <section id="habits" class="tab" hidden>
     <h1>Habits</h1>
+    <h1 id="habitTitle"></h1>
+    <div id="habitGrid"></div>
+    <div id="newHabit">
+      <button id="newHabitButton">+ new habit</button>
+    </div>
+    
+    <dialog id="habitDialog">
+      <h1>New Habit</h1>
+      <input type="text" id="habitName" placeholder="Habit name">
+
+      <p>What does each color mean?</p>
+      <label class="rule"><span class="swatch" style="background:#f8d7e8"></span>
+        <input type="text" id="rule1" placeholder="A little"></label>
+      <label class="rule"><span class="swatch" style="background:#ee80d8"></span>
+        <input type="text" id="rule2" placeholder="Most of it"></label>
+      <label class="rule"><span class="swatch" style="background:#8e3a9d"></span>
+        <input type="text" id="rule3" placeholder="All of it"></label>
+
+      <button id="saveHabit">Save</button>
+      <button id="cancelHabit">Cancel</button>
+    </dialog>
   </section>
   
   <nav>

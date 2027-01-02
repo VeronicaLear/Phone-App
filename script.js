@@ -112,6 +112,68 @@ document.addEventListener("visibilitychange", function() {
     if (!document.hidden) render();
 });
 
+
+let habits = JSON.parse(localStorage.getItem("habits")) || [];
+const habitDialog = document.getElementById("habitDialog");
+const habitFields = ["habitName", "rule1", "rule2", "rule3"].map(id => document.getElementById(id));
+
+document.getElementById("newHabitButton").addEventListener("click", function() {
+    for (const field of habitFields) field.value = "";
+    habitDialog.showModal();
+});
+
+document.getElementById("cancelHabit").addEventListener("click", function() {
+    habitDialog.close();
+});
+
+document.getElementById("saveHabit").addEventListener("click", function() {
+    const [name, ...rules] = habitFields.map(field => field.value.trim());
+    if (!name) return;
+    habits.push({ name: name, start: dateKey(0), rules: rules, entries: {} });
+    localStorage.setItem("habits", JSON.stringify(habits));
+    selected = habits.length - 1;
+    renderHabits();
+    habitDialog.close();
+});
+
+/**
+ * Render habits
+ */
+let selected = 0;
+const habitTitle = document.getElementById("habitTitle");
+const habitGrid = document.getElementById("habitGrid");
+function renderHabits() {
+    habitGrid.textContent = "";
+    habitTitle.textContent = "";
+    document.getElementById("newHabit").style.minHeight = habits.length ? "auto" : "60vh";
+
+    if (habits.length === 0) return;
+
+    const habit = habits[selected];
+    habitTitle.textContent = habit.name;
+
+    const start = new Date(habit.start);
+    const today = new Date(dateKey(0));
+    const days = Math.round((today - start) / 86400000) + 1;
+    const rows = Math.ceil(days / 7);
+
+    for (let row = rows - 1; row >= 0; row--) {
+        for (let col = 0; col < 7; col++) {
+            const n = row * 7 + col;
+            const date = new Date(start);
+            date.setDate(start.getDate() + n);
+
+            const square = document.createElement("button");
+            square.disabled = n >= days;
+            if (date.toDateString() === dateKey(0)) square.classList.add("today");
+            habitGrid.append(square);
+        }
+    }
+}
+
+
 render();
 UpdateStreak();
+renderHabits();
+
 
