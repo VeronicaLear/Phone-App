@@ -118,7 +118,7 @@ document.addEventListener("visibilitychange", function() {
 
 let habits = JSON.parse(localStorage.getItem("habits")) || [];
 const habitDialog = document.getElementById("habitDialog");
-const habitFields = ["habitName", "rule1", "rule2", "rule3"].map(id => document.getElementById(id));
+const habitFields = ["habitName", "rule1", "rule2", "rule3", "rule4"].map(id => document.getElementById(id));
 
 //opens habit dialog
 function openHabitDialog() {
@@ -194,6 +194,10 @@ document.getElementById("option2").addEventListener("click", function() {
 document.getElementById("option3").addEventListener("click", function() {
     setDayColor(3);
 });
+document.getElementById("option4").addEventListener("click", function() {
+    setDayColor(4);
+});
+
 
 //set color for a day 
 function setDayColor(color) {
@@ -212,7 +216,7 @@ function setDayColor(color) {
 /**
  * Colors for the boxes
  */
-const colors = ["#f8d7e8", "#ee80d8", "#8e3a9d"];
+const colors = ["#ebbb5a", "#1e21c5", "#5ee3c9", "#f52dbf" ];
 
 /**
  * Render habits 
@@ -251,8 +255,8 @@ function renderHabits() {
             square.addEventListener("click", function() {
                 pickedDate = date.toDateString();
                 currentDate.textContent = pickedDate;
-                const fallbacks = ["a little", "Most of it", "All of it"];
-                for (let r=0; r<3; r++) {
+                const fallbacks = ["None","a little", "Most of it", "All of it"];
+                for (let r=0; r<4; r++) {
                     document.getElementById("label"+(r+1)).textContent = habit.rules[r] || fallbacks[r];
                 }
                 colorDialog.showModal();
