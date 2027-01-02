@@ -61,6 +61,7 @@ function render() {
     const checkKey = "checked" + dateKey(0);
     const checked = JSON.parse(localStorage.getItem(checkKey)) || {};
 
+    //makes the checklist items
     for (let i=0; i<tasks.length; i++) {
         const row = document.createElement("div");
         const label = document.createElement("label");
@@ -88,6 +89,7 @@ function render() {
     }
 }
 
+//edit button for the checklist
 editButton.addEventListener("click", function () {
     editing = !editing;
     addArea.hidden = !editing;
@@ -108,6 +110,7 @@ addButton.addEventListener("click", function() {
     render();
 })
 
+//refreshes daily task list when you log on
 document.addEventListener("visibilitychange", function() {
     if (!document.hidden) render();
 });
@@ -117,17 +120,47 @@ let habits = JSON.parse(localStorage.getItem("habits")) || [];
 const habitDialog = document.getElementById("habitDialog");
 const habitFields = ["habitName", "rule1", "rule2", "rule3"].map(id => document.getElementById(id));
 
+//opens habit dialog
 function openHabitDialog() {
     for (const field of habitFields) field.value = "";
     habitDialog.showModal();
 };
 
+//opens delete dialog if needed
+function openDeleteDialog() {
+    if (!habits.length) {
+        return;
+    } 
+    renderDeleteList();
+    document.getElementById("deleteDialog").showModal();
+}
 document.getElementById("newHabitButton").addEventListener("click", openHabitDialog);
+
+document.getElementById("deleteHabit").addEventListener("click", openDeleteDialog);
 
 document.getElementById("cancelHabit").addEventListener("click", function() {
     habitDialog.close();
 });
+document.getElementById("cancelDelete").addEventListener("click", function() {
+    document.getElementById("deleteDialog").close();
+});
 
+//makes the delete list on the dialog
+function renderDeleteList() {
+    for (let i=0; i<habits.length; i++) {
+        const btn = document.createElement("button");
+        btn.textContent = habits[i].name;
+        document.getElementById("deleteList").append(btn);
+        btn.addEventListener("click", function() {
+            habits.splice(i, 1);
+            localStorage.setItem("habits", JSON.stringify(habits));
+            renderHabits();
+            document.getElementById("deleteDialog").close();
+        });
+    }
+}
+
+//save new habit
 document.getElementById("saveHabit").addEventListener("click", function() {
     const [name, ...rules] = habitFields.map(field => field.value.trim());
     if (!name) return;
@@ -162,6 +195,7 @@ document.getElementById("option3").addEventListener("click", function() {
     setDayColor(3);
 });
 
+//set color for a day 
 function setDayColor(color) {
     const habit = habits[selected];
     if (color === 0) {
@@ -181,7 +215,8 @@ function setDayColor(color) {
 const colors = ["#f8d7e8", "#ee80d8", "#8e3a9d"];
 
 /**
- * Render habits
+ * Render habits 
+ * The big grid of it
  */
 let selected = 0;
 const habitTitle = document.getElementById("habitTitle");
@@ -250,6 +285,10 @@ function renderTabs() {
     add.textContent = "+";
     habitTabs.append(add);
     add.addEventListener("click", openHabitDialog);
+    const del = document.createElement("button");
+    del.textContent = "-";
+    habitTabs.append(del);
+    del.addEventListener("click", openDeleteDialog);
 }
 
 

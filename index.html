@@ -6,14 +6,14 @@
 
   <!-- app name and icon -->
   <link rel="apple-touch-icon" href="icon.png">
-  <meta name="apple-mobile-web-app-title" content="Prissy">
+  <meta name="apple-mobile-web-app-title" content="Daybloom">
 
   <!-- fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playwrite+AU+VIC&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
 
-  <title>Prissy</title>
+  <title>Daybloom</title>
   <!-- styles -->
   <link rel="stylesheet" href="style.css">
 </head>
@@ -23,7 +23,7 @@
   
   <!-- main tab -->
   <section id="today" class="tab">
-    <h1 id="greeting">Prissy</h1>
+    <h1 id="greeting">Daybloom</h1>
     <p id = "dailyGoals">Daily goals!</p>
     <div id="taskList"></div>
     <button id="editButton">✏️</button>
@@ -42,6 +42,7 @@
     <div id="habitGrid"></div>
     <div id="newHabit">
       <button id="newHabitButton">+ new habit</button>
+      <button id="deleteHabit">Delete</button>
     </div>
     
     <dialog id="habitDialog">
@@ -70,12 +71,19 @@
           <span id="label2"></span></button>
        <button class="colorCoding" id="option3"><span class="swatch" style="background:#8e3a9d"></span>
           <span id="label3"></span></button>
-          
-       <button id="clearColor"><span class="swatch" style="background:#666266">Clear</span></button>
+
+       <button id="clearColor">Clear</button>
 
        <button id="cancelColor">Cancel</button>
       
      </dialog>
+
+     <!-- Dialog for deleting habit -->
+      <dialog id="deleteDialog">
+        <p>Which Habit to delete?</p>
+        <div id="deleteList"></div>
+        <button id="cancelDelete">Cancel</button>
+      </dialog>
   </section>
   
   <nav>
