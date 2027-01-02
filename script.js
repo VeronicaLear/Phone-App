@@ -139,6 +139,48 @@ document.getElementById("saveHabit").addEventListener("click", function() {
 });
 
 /**
+ * Cancels the color selection
+ */
+const colorDialog = document.getElementById("colorDialog");
+const currentDate = document.getElementById("currentDate");
+let pickedDate = "";
+
+document.getElementById("cancelColor").addEventListener("click", function() {
+    colorDialog.close();
+});
+
+document.getElementById("clearColor").addEventListener("click", function() {
+    setDayColor(0);
+});
+document.getElementById("option1").addEventListener("click", function() {
+    setDayColor(1);
+});
+document.getElementById("option2").addEventListener("click", function() {
+    setDayColor(2);
+});
+document.getElementById("option3").addEventListener("click", function() {
+    setDayColor(3);
+});
+
+function setDayColor(color) {
+    const habit = habits[selected];
+    if (color === 0) {
+        delete habit.entries[pickedDate];
+    } else {
+        habit.entries[pickedDate] = color;
+    }
+    localStorage.setItem("habits", JSON.stringify(habits));
+    colorDialog.close();
+    renderHabits();
+}
+
+
+/**
+ * Colors for the boxes
+ */
+const colors = ["#f8d7e8", "#ee80d8", "#8e3a9d"];
+
+/**
  * Render habits
  */
 let selected = 0;
@@ -170,6 +212,19 @@ function renderHabits() {
             const square = document.createElement("button");
             square.disabled = n >= days;
             if (date.toDateString() === dateKey(0)) square.classList.add("today");
+
+            square.addEventListener("click", function() {
+                pickedDate = date.toDateString();
+                currentDate.textContent = pickedDate;
+                const fallbacks = ["a little", "Most of it", "All of it"];
+                for (let r=0; r<3; r++) {
+                    document.getElementById("label"+(r+1)).textContent = habit.rules[r] || fallbacks[r];
+                }
+                colorDialog.showModal();
+            });
+            if (habit.entries[date.toDateString()]) {
+                square.style.background = colors[habit.entries[date.toDateString()]-1];
+            }
             habitGrid.append(square);
         }
     }
