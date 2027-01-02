@@ -37,6 +37,7 @@
   <!-- habits tracker over long time tab -->
   <section id="habits" class="tab" hidden>
     <h1>Habits</h1>
+    <div id="habitTabs"></div>
     <h1 id="habitTitle"></h1>
     <div id="habitGrid"></div>
     <div id="newHabit">
@@ -58,6 +59,19 @@
       <button id="saveHabit">Save</button>
       <button id="cancelHabit">Cancel</button>
     </dialog>
+
+    <!-- dialog for coloring the squares -->
+     <dialog id="colorDialog">
+       <h1 id="currentDate">Date</h1>
+
+       <button class="colorCoding" id="option1"><span class="swatch" style="background:#f8d7e8"></span></button>
+       <button class="colorCoding" id="option2"><span class="swatch" style="background:#ee80d8"></span></button>
+       <button class="colorCoding" id="option3"><span class="swatch" style="background:#8e3a9d"></span></button>
+       <button class="colorCoding" id="option4"><span class="swatch" style="background:#666266">Clear</span></button>
+
+       <button id="cancelColor">Cancel</button>
+      
+     </dialog>
   </section>
   
   <nav>

@@ -36,7 +36,7 @@ function UpdateStreak() {
     if (streak.last === dateKey(1)) {
         streak.count++;
         streak.last = dateKey(0);
-    } else {
+    } else if (streak.last !== dateKey(0)) {
         streak.count = 1;
         streak.last = dateKey(0);
     }
@@ -117,10 +117,12 @@ let habits = JSON.parse(localStorage.getItem("habits")) || [];
 const habitDialog = document.getElementById("habitDialog");
 const habitFields = ["habitName", "rule1", "rule2", "rule3"].map(id => document.getElementById(id));
 
-document.getElementById("newHabitButton").addEventListener("click", function() {
+function openHabitDialog() {
     for (const field of habitFields) field.value = "";
     habitDialog.showModal();
-});
+};
+
+document.getElementById("newHabitButton").addEventListener("click", openHabitDialog);
 
 document.getElementById("cancelHabit").addEventListener("click", function() {
     habitDialog.close();
@@ -146,6 +148,8 @@ function renderHabits() {
     habitGrid.textContent = "";
     habitTitle.textContent = "";
     document.getElementById("newHabit").style.minHeight = habits.length ? "auto" : "60vh";
+    renderTabs();
+    document.getElementById("newHabit").hidden = habits.length > 0;
 
     if (habits.length === 0) return;
 
@@ -169,6 +173,28 @@ function renderHabits() {
             habitGrid.append(square);
         }
     }
+}
+
+function renderTabs() {
+    const habitTabs = document.getElementById("habitTabs");
+    habitTabs.textContent = "";
+    if (habits.length === 0) return;
+
+    for (let i = 0; i < habits.length; i++) {
+        const tab = document.createElement("button");
+        tab.textContent = habits[i].name;
+        if (i === selected) tab.classList.add("active");
+        tab.addEventListener("click", function() {
+            selected = i;
+            renderHabits();
+        });
+        habitTabs.append(tab);
+    }
+
+    const add = document.createElement("button");
+    add.textContent = "+";
+    habitTabs.append(add);
+    add.addEventListener("click", openHabitDialog);
 }
 
 

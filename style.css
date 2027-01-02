@@ -166,3 +166,22 @@ dialog input { font-size: 16px; padding: 8px; }
 }
 #habitGrid button:disabled { opacity: 0.4; }
 #habitGrid button.today { outline: 3px solid #f6a5c8; }
+
+#newHabit[hidden] { display: none; }
+
+#habitTabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin-top: 50px; /* clears the streak */
+    padding: 4px;
+    justify-content: safe center;
+}
+#habitTabs button {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 14px;
+    padding: 4px 14px;
+    background: #fff;
+}
+#habitTabs button.active { background: #f6a5c8; }
